@@ -1,0 +1,16 @@
+# Java
+*.class
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# Build
+bin/
+
+# Server
+Servers/
+
+# Logs
+*.log

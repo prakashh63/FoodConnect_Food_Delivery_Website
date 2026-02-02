@@ -1,0 +1,152 @@
+@charset "UTF-8";
+
+
+/* ===== PAGE WRAPPER ===== */
+.page-wrapper {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(
+        200deg,
+        #d4f7e0 10%,   /* slightly darker soft green */
+        #a8e3c7 80%,   /* muted mid-green */
+        #85d9b3 100%   /* deeper green */
+    );
+    padding: 2rem;
+}
+
+/* ===== REGISTER CARD ===== */
+.register-card {
+    background: rgba(255, 255, 255, 0.15); /* glass effect */
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-radius: 22px;
+    border: 1px solid rgba(5, 105, 54, 0.25);
+    padding: 3rem 2.5rem;   /* increased padding for spacious design */
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 
+        0 10px 25px rgba(0,120,60,0.25),
+        inset 0 0 15px rgba(255,255,255,0.08);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.register-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 
+        0 14px 30px rgba(0,140,70,0.35),
+        inset 0 0 18px rgba(255,255,255,0.1);
+}
+
+/* ===== HEADER ===== */
+.register-card h2 {
+    font-size: 2rem;
+    color: #056936;
+    margin-bottom: 1rem;  /* spacing below title */
+}
+
+.register-card p {
+    font-size: 1rem;
+    color: #1e2a32;
+    margin-bottom: 2rem;  /* spacing below description */
+}
+
+/* ===== INPUT GROUP ===== */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    margin-bottom: 1.5rem;  /* spacing between inputs */
+}
+
+.input-group label {
+    font-size: 0.95rem;
+    color: #056936;
+    margin-bottom: 0.5rem;  /* spacing between label and input */
+    font-weight: 500;
+}
+
+.input-group input {
+    padding: 12px 14px;  /* taller input fields */
+    border-radius: 12px;
+    border: 1px solid rgba(5,105,54,0.4);
+    background: rgba(255,255,255,0.8);
+    font-size: 1rem;
+    color: #1e2a32;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+    border-color: #28a745;
+    box-shadow: 0 0 10px rgba(5,105,54,0.35);
+}
+
+/* ===== PRIMARY BUTTON ===== */
+.primary-btn {
+    width: 100%;
+    padding: 12px 18px;   /* bigger for better usability */
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+    border-radius: 16px;  /* pill shape */
+    background: rgba(5, 105, 54, 0.4);
+    color: #056936;
+    border: 1px solid rgba(5, 105, 54, 0.45);
+    box-shadow: 
+        0 6px 14px rgba(0, 100, 40, 0.25),
+        0 3px 8px rgba(0, 120, 60, 0.2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.primary-btn:hover {
+    background: rgba(5, 105, 54, 0.55);
+    box-shadow: 
+        0 10px 25px rgba(0, 140, 70, 0.45),
+        0 4px 12px rgba(0,160,80,0.3);
+    transform: translateY(-3px) scale(1.03);
+}
+
+/* ===== LOGIN LINK ===== */
+.login-link {
+    margin-top: 1.8rem;  /* spacing below button */
+    font-size: 0.95rem;
+    color: #1e2a32;
+}
+
+.login-link a {
+    color: #056936;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.login-link a:hover {
+    color: #28a745;
+}
+
+/* ===== RESPONSIVE ===== */
+@media screen and (max-width: 480px) {
+    .register-card {
+        padding: 2.5rem 2rem;
+    }
+
+    .register-card h2 {
+        font-size: 1.8rem;
+    }
+
+    .register-card p {
+        font-size: 1rem;
+    }
+
+    .input-group input {
+        padding: 10px 12px;
+    }
+
+    .primary-btn {
+        padding: 10px 16px;
+    }
+}

@@ -1,0 +1,244 @@
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ===== BODY ===== */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(
+        200deg,
+        #d4f7e0 10%,   /* slightly darker soft green */
+        #a8e3c7 80%,   /* muted mid-green */
+        #85d9b3 100%   /* deeper green */
+    );
+    color: #333;
+    min-height: 100vh;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar .logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #28a745;
+}
+
+.navbar .nav-center a,
+.navbar .nav-right a,
+.navbar .nav-right .user {
+    margin-left: 1.5rem;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s, transform 0.2s;
+}
+
+.navbar .nav-center a:hover,
+.navbar .nav-right a:hover {
+    color: #28a745;
+    transform: scale(1.05);
+}
+
+.navbar .nav-right .icon-btn {
+    font-size: 1.2rem;
+}
+
+/* ===== HEADER ===== */
+.header {
+    text-align: center;
+    padding: 4rem 2rem 2rem 2rem;
+}
+
+.header h2 {
+    font-size: 2.5rem;
+    color: #28a745;
+    margin-bottom: 0.5rem;
+}
+
+.header p {
+    font-size: 1.1rem;
+    color: #555;
+}
+
+/* ===== MENU GRID ===== */
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    padding: 2rem;
+}
+
+/* ===== CARD ===== */
+.menu-card {
+    position: relative; /* for status badges */
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.menu-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.menu-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 12px 36px rgba(0,0,0,0.18);
+}
+
+.menu-card:hover img {
+    transform: scale(1.07);
+}
+
+/* ===== CARD CONTENT ===== */
+.menu-info {
+    padding: 1rem 1.2rem 1.5rem 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.menu-info h3 {
+    font-size: 1.3rem;
+    color: #222;
+    margin-bottom: 0.3rem;
+}
+
+.menu-price {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #056936;
+}
+
+.rating {
+    font-weight: 600;
+    color: #ff9800;
+}
+
+/* ===== ADD TO CART BUTTON ===== */
+/* ===== ADD TO CART BUTTON – ENHANCED SHADOWS ===== */
+.add-btn {
+    display: inline-block;
+    width: 100%;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    border-radius: 14px;
+    background: rgba(5, 105, 54, 0.4);
+    color: #056936;
+    border: 1px solid rgba(5, 105, 54, 0.45);
+    box-shadow: 
+        0 4px 10px rgba(0, 100, 40, 0.25),  /* base shadow */
+        0 2px 6px rgba(0, 120, 60, 0.15)    /* subtle glow layer */
+    ;
+    cursor: pointer;
+    transition: all 0.3s ease;
+     box-shadow: 
+        0 8px 20px rgba(0, 120, 60, 0.4),  /* stronger hover shadow */
+        0 0 12px rgba(0, 160, 80, 0.35)    /* soft glow around button */
+    ;
+}
+
+.add-btn:hover {
+    background: rgba(5, 105, 54, 0.4);
+   
+    transform: translateY(-3px) scale(1.05);
+}
+
+/* ===== STATUS BADGE ===== */
+.status {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    font-weight: 600;
+    padding: 0.15rem 0.35rem;
+    border-radius: 10px;
+    color: #fff;
+    background: #28a745;
+    text-transform: uppercase;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    z-index: 10;
+}
+
+.status.inactive {
+    background: #ccc;
+    color: #555;
+}
+
+/* ===== LOCATION & DESCRIPTION ===== */
+.location {
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+    color: #777;
+    gap: 0.3rem;
+}
+
+.desc {
+    font-size: 0.9rem;
+    color: #555;
+    margin: 0.5rem 0;
+    flex-grow: 1;
+}
+
+/* ===== EMPTY MESSAGE ===== */
+.empty {
+    text-align: center;
+    font-size: 1.2rem;
+    color: #777;
+    grid-column: 1/-1;
+}
+
+/* ===== RESPONSIVE ===== */
+@media screen and (max-width: 1024px) {
+    .menu-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .menu-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+
+    .header h2 {
+        font-size: 2rem;
+    }
+
+    .header p {
+        font-size: 1rem;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .menu-container {
+        grid-template-columns: 1fr;
+    }
+}
